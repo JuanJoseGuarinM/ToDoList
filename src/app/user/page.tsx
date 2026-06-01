@@ -1,37 +1,43 @@
 "use client";
 
-import { getUser } from "@/services/users";
 import { useEffect, useState } from "react";
+import { getUser } from "@/services/users";
 
-interface personProps {
+interface UserType {
+  _id?: string;
   name: string;
-  code: number;
-  message: string;
+  email: string;
+  role: string;
 }
 
-const User = () => {
-  const [person, setPerson] = useState<personProps>();
+const UserPage = () => {
+  const [users, setUsers] = useState<UserType[]>([]);
 
   const fetchData = async () => {
-    const result = await getUser();
-    setPerson(result);
+    const data = await getUser();
+    setUsers(data.users || []);
   };
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchData();
   }, []);
 
   return (
     <>
-      <h1>Vista users</h1>
-      <div>La persona es: {person?.name}</div>
-
-      {/* {person && (
-        <div>{person.name}</div>
-      )} */}
+      <h1>Lista de usuarios</h1>
+      {users.length === 0 ? (
+        <p>Cargando usuarios...</p>
+      ) : (
+        <ul>
+          {users.map((user) => (
+            <li key={user._id || user.email}>
+              {user.name} - {user.email} ({user.role})
+            </li>
+          ))}
+        </ul>
+      )}
     </>
   );
 };
 
-export default User;
+export default UserPage;

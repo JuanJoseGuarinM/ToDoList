@@ -1,8 +1,8 @@
+import dbConnect from "../../../lib/mongodb";
+import User from "../../../lib/models/User";
+
 export async function GET() {
-  return Response.json({
-    id: 1,
-    name: 'David Henao',
-    email: 'david.henao@bblabs.io',
-    role: 'admin',
-  })
+  await dbConnect();
+  const users = await User.find({});
+  return Response.json({ users });
 }

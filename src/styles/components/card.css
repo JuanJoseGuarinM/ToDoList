@@ -29,7 +29,8 @@
   flex-direction: column;
   gap: 10px;
   padding: 16px 20px;
-  width: 340px;
+  width: 100%;
+  box-sizing: border-box;
   border-radius: 14px;
   background: var(--pending-bg);
   border: 1.5px solid var(--pending-border);
